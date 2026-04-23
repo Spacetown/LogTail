@@ -1,0 +1,51 @@
+{
+  "name": "filetail",
+  "displayName": "FileTail",
+  "description": "Automatic reload files and scroll to the end.",
+  "icon": "icon.png",
+  "publisher": "Spacetown",
+  "version": "0.0.1",
+  "engines": {
+    "vscode": "^1.116.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Spacetown/FileTail.git"
+  },
+  "keywords": [
+    "Log",
+    "Scroll",
+    "EOF",
+    "Tail"
+  ],
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "filetail.toggle",
+        "title": "FileTail: Toggle"
+      }
+    ]
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run check-types && npm run lint && node eslint.config.mjs && npm run build",
+    "check-types": "tsc --noEmit",
+    "lint": "eslint src --ext ts",
+    "build": "tsc -p ./",
+    "watch": "tsc -watch -p ./"
+  },
+  "devDependencies": {
+    "@types/mocha": "^10.0.10",
+    "@types/node": "^22.19.17",
+    "@types/vscode": "^1.116.0",
+    "eslint": "^9.39.3",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.56.1"
+  }
+}

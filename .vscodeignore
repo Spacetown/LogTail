@@ -1,0 +1,11 @@
+.devcontainer/**
+.github/**
+.vscode/**
+out/test/**
+src/**
+.gitignore
+eslint.config.mjs
+**/tsconfig.json
+**/.eslintrc.json
+**/*.map
+**/*.ts
