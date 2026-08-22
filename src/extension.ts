@@ -51,7 +51,7 @@ function toggleStatusBarItem() {
 	}
 	else {
 		channel.appendLine(`Start watching ${activeEditor.document.uri.fsPath}`);
-		const fsWatcher = fs.watch(activeEditor.document.uri.fsPath, "utf-8", (eventType : string) => {
+		const fsWatcher = fs.watch(activeEditor.document.uri.fsPath, "utf-8", async (eventType : string) => {
 			if (eventType === 'change') {
 				const currentEditor = vscode.window.activeTextEditor;
 				if (!currentEditor) { return; }
@@ -60,7 +60,7 @@ function toggleStatusBarItem() {
 				const atEnd = currentEditor.selection.active.line === lastLine;
 				const visibleRanges = currentEditor.visibleRanges;
 				const isScrollbarAtEnd = visibleRanges.some(range => range.end.line === lastLine);
-				vscode.commands.executeCommand('workbench.action.files.revert');
+				await vscode.commands.executeCommand('workbench.action.files.revert');
 				if (atEnd && isScrollbarAtEnd) {
 					scrollToEnd(currentEditor);
 				}
